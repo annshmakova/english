@@ -521,7 +521,7 @@ input.cb-cell.no{border-bottom-color:var(--bad);background:var(--badbg);color:va
       <header>
         <div>
           <h1>Буквосочетания</h1>
-          <p class="pl-sub">Буквы, которые вместе читаются по-особому: sh, ch, ph, ck, th, oo, wh, ee, ea, ng, nk, wr, kn, ook, ou.</p>
+          <p class="pl-sub">Буквы, которые вместе читаются по-особому: sh, ch, ph, ck, th, oo, wh, ee, ea, ng, nk, wr, kn, ook, ou, igh, ass, ast, ask, ant, ath, all, wa, ar, wo, ow. И правила чтения букв c и g.</p>
         </div>
         <div class="stat" id="cs-stat" hidden>Верно <b id="cs-score">0</b><div class="bar"><i id="cs-bar"></i></div></div>
       </header>
@@ -529,6 +529,7 @@ input.cb-cell.no{border-bottom-color:var(--bad);background:var(--badbg);color:va
         <button role="tab" data-tab="cards" aria-selected="true">Карточки</button>
         <button role="tab" data-tab="game" aria-selected="false">Игра</button>
         <button role="tab" data-tab="table" aria-selected="false">Таблица</button>
+        <button role="tab" data-tab="cg" aria-selected="false">C и G</button>
       </div>
       <section class="sheet" id="cs-box" aria-live="polite"></section>
     </div>
@@ -1042,7 +1043,7 @@ st?board():startScreen();
 /* буквосочетания: sh, ch, ph, ck, th, oo — карточки, игра, таблица */
 (()=>{
 const q=id=>document.getElementById(id);
-const COMBOS=["sh","ch","ph","ck","th","oo","wh","ee","ea","ng","nk","wr","kn","ook","ou"];
+const COMBOS=["sh","ch","ph","ck","th","oo","wh","ee","ea","ng","nk","wr","kn","ook","ou","igh","ass","ast","ask","ant","ath","all","wa","ar","wo","ow"];
 // как читается: у th и oo по два звука
 const RULES={
   sh:[{ipa:"[ʃ]",ru:"«ш», только мягче",ex:["fish","sheep","shoe"]}],
@@ -1062,7 +1063,23 @@ const RULES={
   wr:[{ipa:"[r]",ru:"«р», w не читается",ex:["write","writer","wrong"]}],
   kn:[{ipa:"[n]",ru:"«н», k не читается",ex:["knee","knife","know"]}],
   ook:[{ipa:"[ʊk]",ru:"«ук», краткое у",ex:["book","look","cook"]}],
-  ou:[{ipa:"[aʊ]",ru:"«ау»",ex:["house","mouse","cloud"]}]
+  ou:[{ipa:"[aʊ]",ru:"«ау»",ex:["house","mouse","cloud"]}],
+  igh:[{ipa:"[aɪ]",ru:"«ай», gh не читается",ex:["night","light","high"]}],
+  ass:[{ipa:"[ɑːs]",ru:"«ас», долгое а",ex:["glass","class","grass"]}],
+  ast:[{ipa:"[ɑːst]",ru:"«аст», долгое а",ex:["fast","last","master"]}],
+  ask:[{ipa:"[ɑːsk]",ru:"«аск», долгое а",ex:["ask","mask","basket"]}],
+  ant:[{ipa:"[ɑːnt]",ru:"«ант», долгое а",ex:["plant","grant"]},
+       {ipa:"[ænt]",ru:"«энт»",ex:["ant","pants"]}],
+  ath:[{ipa:"[ɑːθ]",ru:"«ас*», долгое а, кончик языка между зубами",ex:["bath","path"]},
+       {ipa:"[ɑːð]",ru:"«аз*», то же, но звонко",ex:["father"]}],
+  all:[{ipa:"[ɔːl]",ru:"«ол», долгое о",ex:["ball","small","wall"]}],
+  wa:[{ipa:"[wɒ]",ru:"«уо», краткое о",ex:["want","wash","swan"]},
+      {ipa:"[wɔː]",ru:"«уо», долгое о",ex:["water","warm"]}],
+  ar:[{ipa:"[ɑː]",ru:"долгое «а», r не читается",ex:["car","star","park"]}],
+  wo:[{ipa:"[wɜː]",ru:"«уё», когда дальше идёт r",ex:["word","work","world"]},
+      {ipa:"[wʊ]",ru:"«ву», краткое у",ex:["woman","wolf"]}],
+  ow:[{ipa:"[aʊ]",ru:"«ау»",ex:["cow","brown","owl"]},
+      {ipa:"[əʊ]",ru:"«оу»",ex:["window","yellow","snow"]}]
 };
 // слово, буквосочетание, транскрипция, читается, перевод, есть ли в «Тетради слов».
 // Игра берёт в первую очередь слова из тетради; остальные — самые простые.
@@ -1087,7 +1104,18 @@ const CW=[
   ["writer","wr","[ˈraɪtə]","ра́йтэ","писатель",1],["write","wr","[raɪt]","райт","писать"],["wrong","wr","[rɒŋ]","ронг*","неправильный"],["wrist","wr","[rɪst]","рист","запястье"],
   ["knee","kn","[niː]","ни","колено"],["knife","kn","[naɪf]","найф","нож"],["know","kn","[nəʊ]","ноу","знать"],["knock","kn","[nɒk]","нок","стучать"],
   ["cook","ook","[kʊk]","кук","повар",1],["book","ook","[bʊk]","бук","книга"],["look","ook","[lʊk]","лук","смотреть"],["hook","ook","[hʊk]","хук","крючок"],
-  ["mouse","ou","[maʊs]","ма́ус","мышь",1],["house","ou","[haʊs]","ха́ус","дом"],["cloud","ou","[klaʊd]","кла́уд","облако"],["out","ou","[aʊt]","а́ут","наружу"],["mouth","ou","[maʊθ]","ма́ус*","рот"]
+  ["mouse","ou","[maʊs]","ма́ус","мышь",1],["house","ou","[haʊs]","ха́ус","дом"],["cloud","ou","[klaʊd]","кла́уд","облако"],["out","ou","[aʊt]","а́ут","наружу"],["mouth","ou","[maʊθ]","ма́ус*","рот"],
+  ["night","igh","[naɪt]","найт","ночь"],["light","igh","[laɪt]","лайт","свет"],["high","igh","[haɪ]","хай","высокий"],["right","igh","[raɪt]","райт","правильный; правый"],
+  ["glass","ass","[ɡlɑːs]","гла́с","стакан; стекло",1],["class","ass","[klɑːs]","клас","класс, урок"],["grass","ass","[ɡrɑːs]","грас","трава"],
+  ["fast","ast","[fɑːst]","фаст","быстрый"],["last","ast","[lɑːst]","ласт","последний"],["master","ast","[ˈmɑːstə]","ма́стэ","мастер, хозяин"],
+  ["ask","ask","[ɑːsk]","аск","спрашивать"],["mask","ask","[mɑːsk]","маск","маска"],["task","ask","[tɑːsk]","таск","задание"],["basket","ask","[ˈbɑːskɪt]","ба́скит","корзина"],
+  ["ant","ant","[ænt]","энт","муравей",1],["plant","ant","[plɑːnt]","плант","растение"],["grant","ant","[ɡrɑːnt]","грант","грант"],["pants","ant","[pænts]","пэнтс","трусы; брюки (амер.)"],
+  ["bath","ath","[bɑːθ]","бас*","ванна"],["path","ath","[pɑːθ]","пас*","тропинка"],["father","ath","[ˈfɑːðə]","фа́зэ*","папа"],
+  ["ball","all","[bɔːl]","бол","мяч"],["small","all","[smɔːl]","смол","маленький"],["wall","all","[wɔːl]","уол","стена"],["tall","all","[tɔːl]","тол","высокий (о человеке)"],
+  ["want","wa","[wɒnt]","уонт","хотеть"],["wash","wa","[wɒʃ]","уош","мыть"],["swan","wa","[swɒn]","суон","лебедь"],["water","wa","[ˈwɔːtə]","уо́тэ","вода"],["warm","wa","[wɔːm]","уом","тёплый"],
+  ["car","ar","[kɑː]","ка","машина"],["star","ar","[stɑː]","ста","звезда"],["park","ar","[pɑːk]","пак","парк"],["arm","ar","[ɑːm]","ам","рука (от плеча до кисти)"],["garden","ar","[ˈɡɑːdn]","гадн","сад"],
+  ["woman","wo","[ˈwʊmən]","ву́мэн","женщина",1],["word","wo","[wɜːd]","уёд","слово"],["work","wo","[wɜːk]","уёк","работа"],["world","wo","[wɜːld]","уёлд","мир"],["wolf","wo","[wʊlf]","вулф","волк"],
+  ["cow","ow","[kaʊ]","ка́у","корова",1],["window","ow","[ˈwɪndəʊ]","уи́ндоу","окно",1],["brown","ow","[braʊn]","бра́ун","коричневый",1],["yellow","ow","[ˈjeləʊ]","е́лоу","жёлтый",1],["owl","ow","[aʊl]","а́ул","сова"],["snow","ow","[snəʊ]","сноу","снег"]
 ];
 const W=(e,c)=>CW.find(x=>x[0]===e&&(!c||x[1]===c))||CW.find(x=>x[0]===e);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1102,7 +1130,7 @@ document.querySelectorAll(".cs-tabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".cs-tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
   show();
 });
-function show(){statEl.hidden=tab!=="game";if(tab==="cards")card();else if(tab==="game")start();else table()}
+function show(){statEl.hidden=tab!=="game";if(tab==="cards")card();else if(tab==="game")start();else if(tab==="cg")cgRules();else table()}
 
 /* ---------- карточки ---------- */
 let ci=0,open=false;
@@ -1153,8 +1181,59 @@ function table(){
     s.onclick=op;s.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();op()}}});
 }
 
+/* ---------- правила чтения букв C и G ---------- */
+// слово, номер буквы c/g, звук, транскрипция, читается, перевод, исключение
+const CG=[
+  ["city",0,"s","[ˈsɪti]","си́ти","город"],["ice",1,"s","[aɪs]","айс","лёд"],["face",2,"s","[feɪs]","фэйс","лицо"],["pencil",3,"s","[ˈpensl]","пенсл","карандаш"],["cinema",0,"s","[ˈsɪnəmə]","си́нэмэ","кинотеатр"],["bicycle",2,"s","[ˈbaɪsɪkl]","ба́йсикл","велосипед"],
+  ["cat",0,"k","[kæt]","кэт","кот"],["cow",0,"k","[kaʊ]","ка́у","корова"],["cup",0,"k","[kʌp]","кап","чашка"],["cook",0,"k","[kʊk]","кук","повар"],["clock",0,"k","[klɒk]","клок","часы (настенные)"],["crocodile",0,"k","[ˈkrɒkədaɪl]","кро́кэдайл","крокодил"],
+  ["giraffe",0,"dʒ","[dʒəˈrɑːf]","джэра́ф","жираф"],["orange",4,"dʒ","[ˈɒrɪndʒ]","о́риндж","апельсин"],["page",2,"dʒ","[peɪdʒ]","пэйдж","страница"],["gym",0,"dʒ","[dʒɪm]","джим","спортзал"],["giant",0,"dʒ","[ˈdʒaɪənt]","джа́йэнт","великан"],["cage",2,"dʒ","[keɪdʒ]","кейдж","клетка"],
+  ["game",0,"ɡ","[ɡeɪm]","гейм","игра"],["goose",0,"ɡ","[ɡuːs]","гус","гусь"],["gum",0,"ɡ","[ɡʌm]","гам","жвачка"],["green",0,"ɡ","[ɡriːn]","грин","зелёный"],["glass",0,"ɡ","[ɡlɑːs]","гла́с","стакан; стекло"],["dog",2,"ɡ","[dɒɡ]","дог","собака"],
+  ["girl",0,"ɡ","[ɡɜːl]","гёл","девочка",1],["get",0,"ɡ","[ɡet]","гет","получать",1],["give",0,"ɡ","[ɡɪv]","гив","давать",1],["tiger",2,"ɡ","[ˈtaɪɡə]","та́йгэ","тигр",1],["finger",3,"ɡ","[ˈfɪŋɡə]","фи́нгэ","палец",1]
+];
+const CGR=[
+  {l:"c",snd:"s",ru:"«с»",t:"Перед <b>e, i, y</b>"},
+  {l:"c",snd:"k",ru:"«к»",t:"Перед всеми остальными буквами: <b>a, o, u</b>, согласными, и в конце слова"},
+  {l:"g",snd:"dʒ",ru:"«дж»",t:"Обычно перед <b>e, i, y</b>"},
+  {l:"g",snd:"ɡ",ru:"«г»",t:"Перед всеми остальными буквами: <b>a, o, u</b>, согласными, и в конце слова"},
+  {l:"g",snd:"ɡ",ru:"«г»",x:1,t:"Исключения: после g стоит e или i, но читаем «г». Эти слова надо запомнить"}
+];
+const cgHl=w=>w[0].slice(0,w[1])+"<b>"+w[0][w[1]]+"</b>"+w[0].slice(w[1]+1);
+let cgSt=null;
+function cgRules(){
+  box.innerHTML=`<p class="hint" style="margin:0">Смотрите на букву, которая стоит сразу после c или g. Нажмите на слово, чтобы послушать.</p>
+    <div class="cs-rules">${CGR.map(r=>`<div class="cs-rule"><div class="cs-rule-top"><span class="cs-big">${r.l}</span><span class="cs-snd">[${r.snd}] ${r.ru}</span></div><p>${r.t}.</p>
+      <div class="cs-ex">${CG.filter(w=>w[0][w[1]]===r.l&&w[2]===r.snd&&!!w[6]===!!r.x).map(w=>`<button class="cs-exb" type="button" data-say="${w[0]}" aria-label="Послушать ${w[0]}"><span>${cgHl(w)}</span><span class="cs-ipa">${w[3]}</span><small>${w[4]} — ${w[5]}</small></button>`).join("")}</div></div>`).join("")}</div>
+    <p class="hint" style="margin:0">Сочетания ch, ck и ng читаются по своим правилам, они есть в карточках.</p>
+    <div class="row"><button class="btn primary" type="button" id="cg-go">Потренироваться</button></div>`;
+  box.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
+  q("cg-go").onclick=cgStart;
+}
+function cgStart(){cgSt={list:shuf(CG).slice(0,10),i:0,score:0};cgAsk()}
+function cgAsk(){
+  const n=cgSt.list.length;
+  if(cgSt.i>=n){
+    box.innerHTML=`<div class="meta"><span>Готово</span><span>${n} слов</span></div><p class="pl-total">${cgSt.score} / ${n}</p>
+      <div class="row"><button class="btn primary" type="button" id="cg-again">Ещё раз</button><button class="btn" type="button" id="cg-back">К правилам</button></div>`;
+    q("cg-again").onclick=cgStart;q("cg-back").onclick=cgRules;return;
+  }
+  const w=cgSt.list[cgSt.i],l=w[0][w[1]],opts=CGR.filter(r=>r.l===l&&!r.x);
+  box.innerHTML=`<div class="meta"><span>Как читается буква ${l}?</span><span>${cgSt.i+1} / ${n}</span></div>
+    <p class="cs-word">${w[0].slice(0,w[1])}<span class="cs-fill">${l}</span>${w[0].slice(w[1]+1)}</p><p class="cs-tr">${w[5]}</p>
+    <div class="cs-choices" style="grid-template-columns:1fr 1fr">${opts.map(r=>`<button class="cs-choice" type="button" data-s="${r.snd}">${r.ru}<span class="cs-ipa">[${r.snd}]</span></button>`).join("")}</div><div id="cg-fb"></div>`;
+  box.querySelectorAll(".cs-choice").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.s===w[2],nx=w[0][w[1]+1],rule=CGR.find(r=>r.l===l&&r.snd===w[2]);
+    if(ok)cgSt.score++;
+    box.querySelectorAll(".cs-choice").forEach(x=>{x.disabled=true;if(x.dataset.s===w[2])x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+    say(w[0]);
+    const why=w[6]?"Это исключение, его надо запомнить.":nx?`После ${l} стоит <b>${nx}</b>, поэтому читаем ${rule.ru}.`:`Буква ${l} в конце слова, поэтому читаем ${rule.ru}.`;
+    q("cg-fb").innerHTML=`<div class="pl-fb ${ok?"ok":"no"}"><span class="verdict">${ok?"Верно!":"Не совсем."}</span><span><span class="cs-ipa">${w[3]}</span> · читается: ${w[4]}</span><span>${why}</span></div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="cg-next" type="button">${cgSt.i+1<n?"Дальше →":"Итоги"}</button></div>`;
+    q("cg-next").onclick=()=>{cgSt.i++;cgAsk()};q("cg-next").focus({preventScroll:true});
+  });
+}
+
 /* ---------- игра: вставь пропущенное ---------- */
-const ROUND=12; // 12 слов, каждое на своё буквосочетание
+const ROUND=12; // 12 слов, каждое на своё буквосочетание (сочетаний больше, берём случайные)
 let st;
 function explain(w){
   const r=RULES[w[1]].find(r=>r.ex.includes(w[0]))||RULES[w[1]].find(r=>w[2].includes(r.ipa.slice(1,-1)))||RULES[w[1]][0];
